@@ -16,12 +16,12 @@ public class Test_Recruiment {
         driver.get("https://opensource-demo.orangehrmlive.com/");
 
         Login_page login = new Login_page(driver);
-
+        Recruiment_Page Recruiment = new Recruiment_Page(driver);
         // login
         login.login("Admin", "admin123");
 
 
-        Recruiment_Page Recruiment = new Recruiment_Page(driver);
+
 
         try { Thread.sleep(6000); } catch (Exception e) {}
 
@@ -29,6 +29,24 @@ public class Test_Recruiment {
 
         try { Thread.sleep(5000); } catch (Exception e) {}
 
-        driver.quit();
+
+        // buscar con la primera opcion
+        Recruiment.buscar_con_filtro_job_title("Account Assistant");
+
+        // buscar con la segunda opcion
+        Recruiment.buscar_con_filtro_job_title("Automaton Tester");
+
+        //buscar con la tercera opcion
+        Recruiment.buscar_con_filtro_job_title("Chief Executive Officer");
+
+        // buscar con la cuarta opcion
+        Recruiment.buscar_con_filtro_job_title("Chief Financial Officer");
+
+        //buscar con la quinta opcion
+        Recruiment.buscar_con_filtro_job_title("Chief Technical Officer");
+
+
+
+      //  driver.quit();
     }
 }
